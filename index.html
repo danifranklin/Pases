@@ -17,53 +17,34 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
         },
       },
     };
   </script>
 
   <style>
-    /* Smooth highlight animation for newly added or edited rows */
     @keyframes rowHighlight {
       0% { background-color: #fef08a; }
       70% { background-color: #fef9c3; }
       100% { background-color: transparent; }
     }
-    .animate-row-highlight {
-      animation: rowHighlight 2.6s ease-out forwards;
-    }
+    .animate-row-highlight { animation: rowHighlight 2.6s ease-out forwards; }
 
-    /* Hide spin buttons on number inputs for cleaner mobile UI */
     input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type="number"] {
-      -moz-appearance: textfield;
-    }
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
 
-    /* Print styles for clean engineering report export */
+    /* Thin scrollbars for horizontal photo strips */
+    .scroll-thin::-webkit-scrollbar { height: 5px; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+    .scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
     @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background: #fff !important;
-        color: #000 !important;
-      }
-      table {
-        font-size: 11px !important;
-        width: 100% !important;
-        border-collapse: collapse !important;
-      }
-      th, td {
-        border: 1px solid #cbd5e1 !important;
-        padding: 4px 6px !important;
-      }
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      table { font-size: 11px !important; width: 100% !important; border-collapse: collapse !important; }
+      th, td { border: 1px solid #cbd5e1 !important; padding: 4px 6px !important; }
     }
   </style>
 </head>
@@ -81,7 +62,7 @@
             Inventario de Pases y Accesos Viales
           </h1>
           <p class="text-xs text-slate-300">
-            Ordenamiento automático por Progresiva (Km + m) &bull; Registro Fotográfico
+            Ordenamiento automático por Progresiva (Km + m) &bull; Registro Fotográfico Múltiple
           </p>
         </div>
       </div>
@@ -122,7 +103,7 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- Summary KPIs & Filter Toolbar -->
+    <!-- Summary KPIs -->
     <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5 no-print">
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between">
         <div>
@@ -135,7 +116,6 @@
         </div>
       </div>
 
-      <!-- Highlighted KPI Card for Newly Added Records -->
       <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-3.5 shadow-md border border-emerald-400/50 flex items-center justify-between col-span-2 sm:col-span-1">
         <div>
           <p class="text-xs font-bold uppercase tracking-wide text-emerald-100">Nuevos Agregados</p>
@@ -178,10 +158,9 @@
       </div>
     </section>
 
-    <!-- Search, Filters & Storage Controls -->
+    <!-- Search & Filters -->
     <section class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 space-y-3 no-print">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
-        <!-- Search by Progresiva or text -->
         <div class="relative">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
           <input
@@ -192,36 +171,24 @@
           />
         </div>
 
-        <!-- Filter by Origen (Todos / Solo Nuevos / Originales) -->
         <div>
-          <select
-            id="filterOrigen"
-            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          >
+          <select id="filterOrigen" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
             <option value="">Origen: Todos los registros</option>
             <option value="nuevos">Solo Nuevos Agregados</option>
             <option value="originales">Solo Lista Original (59)</option>
           </select>
         </div>
 
-        <!-- Filter by Lado -->
         <div>
-          <select
-            id="filterLado"
-            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
-          >
+          <select id="filterLado" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
             <option value="">Todos los Lados</option>
             <option value="Derecho">Lado: Derecho</option>
             <option value="Izquierdo">Lado: Izquierdo</option>
           </select>
         </div>
 
-        <!-- Filter by Tipo -->
         <div>
-          <select
-            id="filterTipo"
-            class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
-          >
+          <select id="filterTipo" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
             <option value="">Todos los Tipos</option>
             <option value="Pase Peatonal">Pase Peatonal</option>
             <option value="Pase Vehicular">Pase Vehicular</option>
@@ -229,7 +196,6 @@
           </select>
         </div>
 
-        <!-- Reset / Restore Initial 59 Data -->
         <div class="flex items-center justify-end gap-2">
           <button
             id="btnRestoreDefault"
@@ -253,23 +219,34 @@
       </div>
     </section>
 
-    <!-- Hidden Direct Row Camera Input (Allows 1-tap photo capture directly on any row/card) -->
-    <input
-      id="quickRowCameraInput"
-      type="file"
-      accept="image/*"
-      capture="environment"
-      class="hidden"
-    />
+    <!-- Hidden camera input for direct row capture -->
+    <input id="quickRowCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
 
-    <!-- Responsive Data Container: Mobile Cards (< md) & Desktop Table (>= md) -->
+    <!-- Records -->
     <section class="space-y-3">
-      <!-- MOBILE CARDS LIST (< 768px) -->
-      <div id="mobileCardsContainer" class="grid grid-cols-1 gap-3 md:hidden no-print">
-        <!-- Mobile cards rendered dynamically by JS -->
+
+      <!-- MOBILE: view switcher + cards/list -->
+      <div class="md:hidden flex items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Registros</span>
+          <span id="mobileCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-white">0</span>
+        </div>
+
+        <div class="inline-flex bg-white border border-slate-200 rounded-xl p-1 shadow-sm">
+          <button id="btnViewCards" type="button" title="Vista de tarjetas" aria-label="Vista de tarjetas"
+            class="w-9 h-8 rounded-lg flex items-center justify-center text-sm transition cursor-pointer">
+            <i class="fa-solid fa-table-cells-large"></i>
+          </button>
+          <button id="btnViewList" type="button" title="Vista de lista" aria-label="Vista de lista"
+            class="w-9 h-8 rounded-lg flex items-center justify-center text-sm transition cursor-pointer">
+            <i class="fa-solid fa-list-ul"></i>
+          </button>
+        </div>
       </div>
 
-      <!-- DESKTOP / TABLET TABLE (>= 768px) -->
+      <div id="mobileCardsContainer" class="md:hidden no-print"></div>
+
+      <!-- DESKTOP TABLE -->
       <div class="hidden md:block bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden print:block">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -281,19 +258,16 @@
                 <th class="py-3.5 px-3 min-w-[145px]">Tipo</th>
                 <th class="py-3.5 px-3 text-right min-w-[105px]">Longitud (m)</th>
                 <th class="py-3.5 px-3 min-w-[195px]">Observación</th>
-                <th class="py-3.5 px-3 text-center min-w-[110px]">Fotografía</th>
-                <th class="py-3.5 px-3 text-center min-w-[95px]">Miniatura</th>
+                <th class="py-3.5 px-3 text-center min-w-[135px]">Fotografías</th>
                 <th class="py-3.5 px-3 text-center min-w-[185px] no-print">Acciones</th>
               </tr>
             </thead>
-            <tbody id="recordsTableBody" class="divide-y divide-slate-200 text-sm">
-              <!-- Rows rendered dynamically by JS -->
-            </tbody>
+            <tbody id="recordsTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Empty Search State -->
+      <!-- Empty state -->
       <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200/80 py-12 px-4 text-center">
         <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
           <i class="fa-solid fa-filter-circle-xmark"></i>
@@ -304,35 +278,22 @@
     </section>
   </main>
 
-  <!-- MODAL: Add / Insert Between / Edit Record -->
-  <div
-    id="recordModal"
-    class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
-    role="dialog"
-    aria-modal="true"
-  >
+  <!-- MODAL: Add / Insert / Edit -->
+  <div id="recordModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true">
     <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
-      <!-- Modal Header -->
       <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
         <div>
           <h2 id="modalTitle" class="text-base sm:text-lg font-bold">Registrar Nuevo Pase / Acceso</h2>
           <p id="modalSubtitle" class="text-xs text-amber-400 mt-0.5">Se ordenará automáticamente según su progresiva</p>
         </div>
-        <button
-          id="btnCloseModal"
-          type="button"
-          class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer"
-          aria-label="Cerrar"
-        >
+        <button id="btnCloseModal" type="button" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer" aria-label="Cerrar">
           <i class="fa-solid fa-xmark text-lg"></i>
         </button>
       </div>
 
-      <!-- Modal Form -->
       <form id="recordForm" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
         <input type="hidden" id="editRecordId" value="" />
 
-        <!-- Context Banner when inserting between two rows -->
         <div id="insertBetweenBanner" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2.5">
           <i class="fa-solid fa-arrows-up-down text-amber-600 mt-0.5 text-sm"></i>
           <div>
@@ -341,69 +302,39 @@
           </div>
         </div>
 
-        <!-- 1. UBICACIÓN (KM + METROS) -->
+        <!-- 1. UBICACIÓN -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label class="block text-xs font-bold uppercase tracking-wide text-slate-700">
               1. Ubicación / Progresiva (Km + m) <span class="text-rose-600">*</span>
             </label>
-            <!-- Quick Kilometer Selector Helper -->
-            <select
-              id="quickKmSelect"
-              aria-label="Seleccionar kilómetro rápido"
-              class="text-xs bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500"
-            >
+            <select id="quickKmSelect" aria-label="Seleccionar kilómetro rápido" class="text-xs bg-slate-100 border border-slate-300 rounded-lg px-2 py-1 text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500">
               <option value="">Elegir Km...</option>
             </select>
           </div>
 
           <div class="flex items-center gap-2">
-            <!-- Kilometers input -->
             <div class="flex-1">
               <div class="relative">
-                <input
-                  id="inputKm"
-                  type="number"
-                  inputmode="numeric"
-                  pattern="[0-9]*"
-                  min="0"
-                  max="9999"
-                  step="1"
-                  required
-                  placeholder="Ej. 31"
-                  class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-base font-mono font-bold text-slate-900 text-center focus:outline-none focus:border-amber-500 focus:bg-white"
-                />
+                <input id="inputKm" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="9999" step="1" required placeholder="Ej. 31"
+                  class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-base font-mono font-bold text-slate-900 text-center focus:outline-none focus:border-amber-500 focus:bg-white" />
                 <span class="block text-[10px] text-center text-slate-400 mt-1 font-medium">Kilómetro (Km)</span>
               </div>
             </div>
 
-            <!-- Plus Sign Separator -->
             <div class="flex flex-col items-center justify-center pb-4">
-              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xl flex items-center justify-center border border-amber-300 select-none">
-                +
-              </span>
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xl flex items-center justify-center border border-amber-300 select-none">+</span>
             </div>
 
-            <!-- Meters input -->
             <div class="flex-[1.3]">
               <div class="relative">
-                <input
-                  id="inputMeters"
-                  type="number"
-                  inputmode="decimal"
-                  min="0"
-                  max="999.99"
-                  step="0.01"
-                  required
-                  placeholder="Ej. 480.50"
-                  class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-base font-mono font-bold text-slate-900 text-center focus:outline-none focus:border-amber-500 focus:bg-white"
-                />
+                <input id="inputMeters" type="number" inputmode="decimal" min="0" max="999.99" step="0.01" required placeholder="Ej. 480.50"
+                  class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-base font-mono font-bold text-slate-900 text-center focus:outline-none focus:border-amber-500 focus:bg-white" />
                 <span class="block text-[10px] text-center text-slate-400 mt-1 font-medium">Metros (000.00 a 999.99)</span>
               </div>
             </div>
           </div>
 
-          <!-- Live Formatted Preview -->
           <div class="mt-2 bg-slate-100 rounded-xl px-3 py-1.5 flex items-center justify-between text-xs">
             <span class="text-slate-500">Vista previa progresiva:</span>
             <span id="progresivaPreview" class="font-mono font-extrabold text-slate-900 text-sm">0+000.00</span>
@@ -412,31 +343,21 @@
 
         <!-- 2. LADO & 3. TIPO -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <!-- Lado Dropdown -->
           <div>
             <label for="inputLado" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
               2. Lado <span class="text-rose-600">*</span>
             </label>
-            <select
-              id="inputLado"
-              required
-              class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
-            >
+            <select id="inputLado" required class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white">
               <option value="Derecho">Derecho</option>
               <option value="Izquierdo">Izquierdo</option>
             </select>
           </div>
 
-          <!-- Tipo Dropdown -->
           <div>
             <label for="inputTipo" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
               3. Tipo <span class="text-rose-600">*</span>
             </label>
-            <select
-              id="inputTipo"
-              required
-              class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
-            >
+            <select id="inputTipo" required class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white">
               <option value="Pase Peatonal">Pase Peatonal</option>
               <option value="Pase Vehicular">Pase Vehicular</option>
               <option value="Pase de animales">Pase de animales</option>
@@ -444,40 +365,24 @@
           </div>
         </div>
 
-        <!-- 4. LONGITUD (m) - Numeric Keypad Only -->
+        <!-- 4. LONGITUD -->
         <div>
           <label for="inputLongitud" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
             4. Longitud (m) <span class="text-rose-600">*</span>
           </label>
           <div class="relative">
-            <input
-              id="inputLongitud"
-              type="number"
-              inputmode="decimal"
-              pattern="[0-9]*[.,]?[0-9]*"
-              min="0.1"
-              max="500"
-              step="0.01"
-              required
-              placeholder="Solo números (ej. 1.5 o 4)"
-              class="w-full px-3.5 py-3 pr-14 bg-slate-50 border-2 border-slate-300 rounded-xl text-base font-mono font-bold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
-            />
-            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
-              metros
-            </span>
+            <input id="inputLongitud" type="number" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" min="0.1" max="500" step="0.01" required placeholder="Solo números (ej. 1.5 o 4)"
+              class="w-full px-3.5 py-3 pr-14 bg-slate-50 border-2 border-slate-300 rounded-xl text-base font-mono font-bold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white" />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">metros</span>
           </div>
         </div>
 
-        <!-- 5. OBSERVACIÓN - Dropdown -->
+        <!-- 5. OBSERVACIÓN -->
         <div>
           <label for="inputObservacion" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
             5. Observación <span class="text-rose-600">*</span>
           </label>
-          <select
-            id="inputObservacion"
-            required
-            class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white"
-          >
+          <select id="inputObservacion" required class="w-full px-3.5 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500 focus:bg-white">
             <option value="Pase peatonal para vivienda">Pase peatonal para vivienda</option>
             <option value="Acceso secundario">Acceso secundario</option>
             <option value="Pase peatonal camino de herradura">Pase peatonal camino de herradura</option>
@@ -485,76 +390,42 @@
           </select>
         </div>
 
-        <!-- 6. FOTOGRAFÍA (Cámara del celular) -->
+        <!-- 6. FOTOGRAFÍAS (MÚLTIPLES) -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-            6. Fotografía (Cámara del celular)
-          </label>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold uppercase tracking-wide text-slate-700">
+              6. Fotografías
+            </label>
+            <span id="modalPhotoCount" class="text-[11px] font-bold text-slate-500">0 / 10</span>
+          </div>
+
+          <div id="modalPhotoGrid" class="grid grid-cols-3 gap-2 mb-2.5"></div>
 
           <div class="grid grid-cols-2 gap-2.5">
-            <!-- Direct Camera Capture Button -->
-            <label
-              for="inputCameraCapture"
-              class="flex flex-col items-center justify-center gap-1.5 py-3 px-3 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white rounded-xl font-semibold text-xs text-center shadow-sm cursor-pointer transition"
-            >
+            <label for="inputCameraCapture"
+              class="flex flex-col items-center justify-center gap-1.5 py-3 px-3 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white rounded-xl font-semibold text-xs text-center shadow-sm cursor-pointer transition">
               <i class="fa-solid fa-camera text-lg"></i>
-              <span>Tomar Foto (Cámara)</span>
-              <input
-                id="inputCameraCapture"
-                type="file"
-                accept="image/*"
-                capture="environment"
-                class="hidden"
-              />
+              <span>Tomar Foto</span>
+              <input id="inputCameraCapture" type="file" accept="image/*" capture="environment" class="hidden" />
             </label>
 
-            <!-- Gallery / File Fallback -->
-            <label
-              for="inputGalleryUpload"
-              class="flex flex-col items-center justify-center gap-1.5 py-3 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl font-semibold text-xs text-center cursor-pointer transition"
-            >
-              <i class="fa-solid fa-image text-lg text-slate-500"></i>
-              <span>Subir de Galería</span>
-              <input
-                id="inputGalleryUpload"
-                type="file"
-                accept="image/*"
-                class="hidden"
-              />
+            <label for="inputGalleryUpload"
+              class="flex flex-col items-center justify-center gap-1.5 py-3 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-xl font-semibold text-xs text-center cursor-pointer transition">
+              <i class="fa-solid fa-images text-lg text-slate-500"></i>
+              <span>Galería (varias)</span>
+              <input id="inputGalleryUpload" type="file" accept="image/*" multiple class="hidden" />
             </label>
           </div>
-
-          <!-- Photo Preview Box -->
-          <div id="modalPhotoPreviewWrapper" class="hidden mt-3 relative bg-slate-100 rounded-2xl p-2 border border-slate-300">
-            <img
-              id="modalPhotoPreviewImg"
-              src=""
-              alt="Vista previa de fotografía"
-              class="w-full h-44 object-cover rounded-xl"
-            />
-            <button
-              id="btnRemoveModalPhoto"
-              type="button"
-              class="absolute top-3.5 right-3.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shadow flex items-center gap-1 cursor-pointer"
-            >
-              <i class="fa-solid fa-trash-can"></i> Quitar
-            </button>
-          </div>
+          <p class="text-[10px] text-slate-400 mt-1.5">
+            <i class="fa-solid fa-circle-info mr-1"></i> Puedes adjuntar hasta 10 fotografías por registro.
+          </p>
         </div>
 
-        <!-- Submit / Cancel Buttons -->
         <div class="pt-3 border-t border-slate-200 flex items-center gap-3">
-          <button
-            id="btnCancelModal"
-            type="button"
-            class="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition cursor-pointer"
-          >
+          <button id="btnCancelModal" type="button" class="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition cursor-pointer">
             Cancelar
           </button>
-          <button
-            type="submit"
-            class="flex-[1.5] py-3 px-4 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-extrabold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
-          >
+          <button type="submit" class="flex-[1.5] py-3 px-4 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-extrabold text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-check"></i>
             <span id="btnSaveLabel">Guardar y Ordenar</span>
           </button>
@@ -563,61 +434,47 @@
     </div>
   </div>
 
-  <!-- MODAL: Full-Screen Photo Viewer -->
-  <div
-    id="photoViewerModal"
-    class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="max-w-2xl w-full bg-slate-900 rounded-3xl overflow-hidden border border-slate-700 shadow-2xl">
+  <!-- MODAL: Photo gallery viewer -->
+  <div id="photoViewerModal" class="fixed inset-0 z-50 hidden bg-slate-950/92 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
+    <div class="max-w-3xl w-full bg-slate-900 rounded-3xl overflow-hidden border border-slate-700 shadow-2xl">
       <div class="px-4 py-3 flex items-center justify-between border-b border-slate-800 text-white">
-        <div>
-          <p id="viewerTitle" class="font-bold text-sm font-mono text-amber-400">Progresiva</p>
-          <p id="viewerSubtitle" class="text-xs text-slate-300">Detalle del registro</p>
+        <div class="min-w-0">
+          <p id="viewerTitle" class="font-bold text-sm font-mono text-amber-400 truncate">Progresiva</p>
+          <p id="viewerSubtitle" class="text-xs text-slate-300 truncate">Detalle del registro</p>
         </div>
-        <button
-          id="btnCloseViewer"
-          type="button"
-          class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center cursor-pointer"
-        >
+        <button id="btnCloseViewer" type="button" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center cursor-pointer shrink-0" aria-label="Cerrar">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div class="p-3 bg-black flex items-center justify-center">
-        <img
-          id="viewerImage"
-          src=""
-          alt="Fotografía ampliada"
-          class="max-h-[72vh] w-auto object-contain rounded-xl"
-        />
-      </div>
-      <div class="px-4 py-3 bg-slate-900 flex items-center justify-between gap-2">
-        <button
-          id="btnRetakeFromViewer"
-          type="button"
-          class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer"
-        >
-          <i class="fa-solid fa-camera"></i> Tomar Nueva Foto
+
+      <div class="relative bg-black flex items-center justify-center">
+        <img id="viewerImage" src="" alt="Fotografía ampliada" class="max-h-[62vh] w-auto object-contain" />
+
+        <button id="btnViewerPrev" type="button" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer backdrop-blur-sm" aria-label="Anterior">
+          <i class="fa-solid fa-chevron-left"></i>
         </button>
-        <button
-          id="btnDeletePhotoFromViewer"
-          type="button"
-          class="inline-flex items-center gap-2 bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer"
-        >
-          <i class="fa-solid fa-trash-can"></i> Eliminar Foto
+        <button id="btnViewerNext" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer backdrop-blur-sm" aria-label="Siguiente">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div id="viewerCounter" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/65 text-white text-xs font-bold px-3 py-1 rounded-full">1 / 1</div>
+      </div>
+
+      <div id="viewerThumbs" class="hidden flex gap-2 overflow-x-auto scroll-thin px-3 py-2.5 bg-slate-900"></div>
+
+      <div class="px-4 py-3 bg-slate-900 flex items-center justify-between gap-2 border-t border-slate-800">
+        <button id="btnRetakeFromViewer" type="button" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer">
+          <i class="fa-solid fa-camera"></i> Agregar Foto
+        </button>
+        <button id="btnDeletePhotoFromViewer" type="button" class="inline-flex items-center gap-2 bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+          <i class="fa-solid fa-trash-can"></i> Eliminar Esta
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: Custom Confirmation Dialog (Replaces native confirm()) -->
-  <div
-    id="confirmDialogModal"
-    class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-  >
+  <!-- MODAL: Confirm -->
+  <div id="confirmDialogModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white max-w-sm w-full rounded-3xl p-5 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
@@ -629,29 +486,18 @@
         </div>
       </div>
       <div class="flex items-center gap-2.5 pt-2">
-        <button
-          id="btnConfirmCancel"
-          type="button"
-          class="flex-1 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer"
-        >
+        <button id="btnConfirmCancel" type="button" class="flex-1 py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl cursor-pointer">
           Cancelar
         </button>
-        <button
-          id="btnConfirmAccept"
-          type="button"
-          class="flex-1 py-2.5 px-3 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl shadow cursor-pointer"
-        >
+        <button id="btnConfirmAccept" type="button" class="flex-1 py-2.5 px-3 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl shadow cursor-pointer">
           Sí, continuar
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification Banner -->
-  <div
-    id="toastBanner"
-    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2.5 max-w-[92vw]"
-  >
+  <!-- Toast -->
+  <div id="toastBanner" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2.5 max-w-[92vw]">
     <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
     <span id="toastText">Registro guardado</span>
   </div>
@@ -659,7 +505,7 @@
   <script>
     /**
      * ============================================================================
-     * INITIAL 59 RECORDS PROVIDED BY USER
+     * INITIAL 59 RECORDS
      * ============================================================================
      */
     const INITIAL_RECORDS_RAW = [
@@ -726,8 +572,7 @@
 
     /**
      * ============================================================================
-     * INDEXEDDB + LOCALSTORAGE PERSISTENCE LAYER
-     * Supports storing compressed camera images safely without 5MB localStorage limits
+     * PERSISTENCE (IndexedDB + localStorage fallback)
      * ============================================================================
      */
     const DB_NAME = "PasesVialesDB_v1";
@@ -736,10 +581,7 @@
 
     function openDatabase() {
       return new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error("IndexedDB no disponible"));
-          return;
-        }
+        if (!window.indexedDB) { reject(new Error("IndexedDB no disponible")); return; }
         const request = indexedDB.open(DB_NAME, 1);
         request.onupgradeneeded = (event) => {
           const db = event.target.result;
@@ -766,9 +608,7 @@
         try {
           const raw = localStorage.getItem(FALLBACK_STORAGE_KEY);
           return raw ? JSON.parse(raw) : [];
-        } catch (e) {
-          return [];
-        }
+        } catch (e) { return []; }
       }
     }
 
@@ -784,21 +624,16 @@
           tx.onerror = () => reject(tx.error);
         });
       } catch (err) {
-        try {
-          localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(recordsList));
-        } catch (e) {
-          showToast("Memoria llena: reduce el tamaño o cantidad de fotos.", "error");
-        }
+        try { localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(recordsList)); }
+        catch (e) { showToast("Memoria llena: reduce el tamaño o cantidad de fotos.", "error"); }
       }
     }
 
     /**
      * ============================================================================
-     * PROGRESSIVE PARSING, FORMATTING & SORTING UTILITIES
+     * PROGRESIVA UTILITIES
      * ============================================================================
      */
-
-    // Converts "14+260.00" -> { km: 14, meters: 260, totalMeters: 14260 }
     function parseProgresiva(progStr) {
       const cleaned = String(progStr || "0+000.00").trim();
       const parts = cleaned.split("+");
@@ -808,22 +643,18 @@
       return { km, meters, totalMeters };
     }
 
-    // Formats km=14, meters=20 -> "14+020.00"
     function formatProgresiva(kmVal, metersVal) {
       const km = Math.max(0, Math.floor(Number(kmVal) || 0));
       let m = Math.max(0, Number(metersVal) || 0);
-      // If user enters >= 1000 meters, carry over into kilometers cleanly
       const extraKm = Math.floor(m / 1000);
       const finalKm = km + extraKm;
       m = m % 1000;
-
-      const fixedMeters = m.toFixed(2); // e.g. "20.00"
+      const fixedMeters = m.toFixed(2);
       const [intPart, decPart] = fixedMeters.split(".");
-      const paddedInt = intPart.padStart(3, "0"); // "020"
+      const paddedInt = intPart.padStart(3, "0");
       return `${finalKm}+${paddedInt}.${decPart}`;
     }
 
-    // Sorts all records strictly ascending by totalMeters, then Derecho before Izquierdo
     function sortAndNumberRecords(list) {
       const sorted = [...list].sort((a, b) => {
         const diff = a.totalMeters - b.totalMeters;
@@ -831,10 +662,22 @@
         if (a.lado !== b.lado) return a.lado === "Derecho" ? -1 : 1;
         return (a.createdAt || 0) - (b.createdAt || 0);
       });
-      return sorted.map((rec, idx) => ({
-        ...rec,
-        numero: idx + 1,
-      }));
+      return sorted.map((rec, idx) => ({ ...rec, numero: idx + 1 }));
+    }
+
+    // Normaliza cualquier registro antiguo (foto única) al nuevo modelo (fotos múltiples)
+    function normalizeRecord(r) {
+      const fotos = Array.isArray(r.fotos)
+        ? r.fotos.filter(Boolean)
+        : (r.foto ? [r.foto] : []);
+      const copy = { ...r, fotos };
+      delete copy.foto;
+      return copy;
+    }
+
+    function getFotos(rec) {
+      if (Array.isArray(rec.fotos)) return rec.fotos;
+      return rec.foto ? [rec.foto] : [];
     }
 
     function buildInitialDataset() {
@@ -851,7 +694,7 @@
           tipo: item.tipo,
           longitud: Number(item.longitud),
           observacion: item.observacion,
-          foto: null,
+          fotos: [],
           isOriginal: true,
           createdAt: now + idx,
         };
@@ -861,16 +704,12 @@
 
     /**
      * ============================================================================
-     * IMAGE COMPRESSION UTILITY (HTML5 Canvas)
-     * Compresses high-res mobile camera photos to ~900px max dimension JPEG
+     * IMAGE COMPRESSION
      * ============================================================================
      */
     function compressImageFile(file, maxDimension = 960, quality = 0.78) {
       return new Promise((resolve, reject) => {
-        if (!file) {
-          reject(new Error("No se seleccionó ninguna imagen."));
-          return;
-        }
+        if (!file) { reject(new Error("No se seleccionó ninguna imagen.")); return; }
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
@@ -891,8 +730,7 @@
             canvas.height = height;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve(dataUrl);
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = () => reject(new Error("Error al procesar la fotografía."));
           img.src = e.target.result;
@@ -904,24 +742,32 @@
 
     /**
      * ============================================================================
-     * APPLICATION STATE & DOM REFERENCES
+     * STATE & DOM
      * ============================================================================
      */
+    const MAX_PHOTOS_PER_RECORD = 10;
+
     let records = [];
     let highlightedRecordId = null;
-    let currentModalPhoto = null;
+    let currentModalPhotos = [];
     let quickCameraTargetRecordId = null;
+
+    // Viewer state
     let viewerActiveRecordId = null;
+    let viewerIndex = 0;
+
+    // Mobile view mode
+    let mobileViewMode = localStorage.getItem("pases_mobile_view") || "cards";
 
     const tableBody = document.getElementById("recordsTableBody");
     const mobileCardsContainer = document.getElementById("mobileCardsContainer");
+    const mobileCountBadge = document.getElementById("mobileCountBadge");
     const emptyState = document.getElementById("emptyState");
     const searchInput = document.getElementById("searchInput");
     const filterOrigen = document.getElementById("filterOrigen");
     const filterLado = document.getElementById("filterLado");
     const filterTipo = document.getElementById("filterTipo");
 
-    // Modal elements
     const recordModal = document.getElementById("recordModal");
     const recordForm = document.getElementById("recordForm");
     const modalTitle = document.getElementById("modalTitle");
@@ -941,21 +787,22 @@
 
     const inputCameraCapture = document.getElementById("inputCameraCapture");
     const inputGalleryUpload = document.getElementById("inputGalleryUpload");
-    const modalPhotoPreviewWrapper = document.getElementById("modalPhotoPreviewWrapper");
-    const modalPhotoPreviewImg = document.getElementById("modalPhotoPreviewImg");
-    const btnRemoveModalPhoto = document.getElementById("btnRemoveModalPhoto");
+    const modalPhotoGrid = document.getElementById("modalPhotoGrid");
+    const modalPhotoCount = document.getElementById("modalPhotoCount");
 
     const quickRowCameraInput = document.getElementById("quickRowCameraInput");
 
-    // Photo Viewer elements
     const photoViewerModal = document.getElementById("photoViewerModal");
     const viewerTitle = document.getElementById("viewerTitle");
     const viewerSubtitle = document.getElementById("viewerSubtitle");
     const viewerImage = document.getElementById("viewerImage");
+    const viewerCounter = document.getElementById("viewerCounter");
+    const viewerThumbs = document.getElementById("viewerThumbs");
+    const btnViewerPrev = document.getElementById("btnViewerPrev");
+    const btnViewerNext = document.getElementById("btnViewerNext");
     const btnRetakeFromViewer = document.getElementById("btnRetakeFromViewer");
     const btnDeletePhotoFromViewer = document.getElementById("btnDeletePhotoFromViewer");
 
-    // Confirm dialog elements
     const confirmDialogModal = document.getElementById("confirmDialogModal");
     const confirmTitle = document.getElementById("confirmTitle");
     const confirmMessage = document.getElementById("confirmMessage");
@@ -965,7 +812,7 @@
 
     /**
      * ============================================================================
-     * UI FEEDBACK HELPERS (Toast & Custom Confirm)
+     * UI FEEDBACK
      * ============================================================================
      */
     let toastTimeout = null;
@@ -975,19 +822,13 @@
       const text = document.getElementById("toastText");
 
       text.textContent = message;
-      if (type === "error") {
-        icon.className = "fa-solid fa-circle-exclamation text-rose-400";
-      } else if (type === "info") {
-        icon.className = "fa-solid fa-circle-info text-amber-400";
-      } else {
-        icon.className = "fa-solid fa-circle-check text-emerald-400";
-      }
+      if (type === "error") icon.className = "fa-solid fa-circle-exclamation text-rose-400";
+      else if (type === "info") icon.className = "fa-solid fa-circle-info text-amber-400";
+      else icon.className = "fa-solid fa-circle-check text-emerald-400";
 
       banner.classList.remove("hidden");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        banner.classList.add("hidden");
-      }, 3200);
+      toastTimeout = setTimeout(() => banner.classList.add("hidden"), 3200);
     }
 
     function openConfirmDialog(title, message, onAccept) {
@@ -1004,15 +845,13 @@
 
     btnConfirmAccept.addEventListener("click", () => {
       confirmDialogModal.classList.add("hidden");
-      if (typeof confirmCallback === "function") {
-        confirmCallback();
-      }
+      if (typeof confirmCallback === "function") confirmCallback();
       confirmCallback = null;
     });
 
     /**
      * ============================================================================
-     * RENDER TABLE & STATS
+     * STATS
      * ============================================================================
      */
     function updateStats() {
@@ -1031,8 +870,9 @@
       document.getElementById("statPeatonal").textContent = records.filter((r) => r.tipo === "Pase Peatonal").length;
       document.getElementById("statAnimales").textContent = records.filter((r) => r.tipo === "Pase de animales").length;
 
-      const photoCount = records.filter((r) => Boolean(r.foto)).length;
-      document.getElementById("photoCounterBadge").innerHTML = `<i class="fa-solid fa-camera text-slate-400 mr-1"></i> ${photoCount} foto${photoCount === 1 ? "" : "s"} adjunta${photoCount === 1 ? "" : "s"}`;
+      const photoCount = records.reduce((acc, r) => acc + getFotos(r).length, 0);
+      document.getElementById("photoCounterBadge").innerHTML =
+        `<i class="fa-solid fa-camera text-slate-400 mr-1"></i> ${photoCount} foto${photoCount === 1 ? "" : "s"} adjunta${photoCount === 1 ? "" : "s"}`;
     }
 
     function populateQuickKmDropdown() {
@@ -1046,36 +886,102 @@
       });
     }
 
-    function getTipoBadgeHTML(tipo) {
+    /**
+     * ============================================================================
+     * BADGES
+     * ============================================================================
+     */
+    function getTipoBadgeHTML(tipo, compact = false) {
+      const size = compact ? "text-[10px] px-2 py-0.5" : "text-xs px-2.5 py-1";
       if (tipo === "Pase Vehicular") {
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+        return `<span class="inline-flex items-center gap-1.5 ${size} rounded-full font-semibold bg-blue-50 text-blue-700 border border-blue-200">
           <i class="fa-solid fa-car-side text-[11px]"></i> ${tipo}
         </span>`;
       }
       if (tipo === "Pase Peatonal") {
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+        return `<span class="inline-flex items-center gap-1.5 ${size} rounded-full font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
           <i class="fa-solid fa-person-walking text-[11px]"></i> ${tipo}
         </span>`;
       }
-      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+      return `<span class="inline-flex items-center gap-1.5 ${size} rounded-full font-semibold bg-amber-50 text-amber-800 border border-amber-200">
         <i class="fa-solid fa-cow text-[11px]"></i> ${tipo}
       </span>`;
     }
 
-    function getLadoBadgeHTML(lado) {
+    function getLadoBadgeHTML(lado, compact = false) {
+      const size = compact ? "text-[10px] px-1.5 py-0.5" : "text-xs px-2 py-0.5";
       if (lado === "Derecho") {
-        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+        return `<span class="inline-flex items-center gap-1 ${size} rounded-md font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
           Derecho <i class="fa-solid fa-arrow-right text-[10px]"></i>
         </span>`;
       }
-      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+      return `<span class="inline-flex items-center gap-1 ${size} rounded-md font-semibold bg-purple-50 text-purple-700 border border-purple-200">
         <i class="fa-solid fa-arrow-left text-[10px]"></i> Izquierdo
       </span>`;
     }
 
+    function formatLongitud(val) {
+      return Number.isInteger(val) ? String(val) : Number(val).toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    /**
+     * ============================================================================
+     * MOBILE VIEW MODE
+     * ============================================================================
+     */
+    const VIEW_BTN_ACTIVE = "bg-slate-900 text-white shadow";
+    const VIEW_BTN_INACTIVE = "text-slate-500 hover:text-slate-800 hover:bg-slate-100";
+    const btnViewCards = document.getElementById("btnViewCards");
+    const btnViewList = document.getElementById("btnViewList");
+
+    function applyViewModeStyles() {
+      const isCards = mobileViewMode === "cards";
+      btnViewCards.className = `w-9 h-8 rounded-lg flex items-center justify-center text-sm transition cursor-pointer ${isCards ? VIEW_BTN_ACTIVE : VIEW_BTN_INACTIVE}`;
+      btnViewList.className = `w-9 h-8 rounded-lg flex items-center justify-center text-sm transition cursor-pointer ${!isCards ? VIEW_BTN_ACTIVE : VIEW_BTN_INACTIVE}`;
+    }
+
+    function setMobileViewMode(mode) {
+      if (mode === mobileViewMode) return;
+      mobileViewMode = mode;
+      localStorage.setItem("pases_mobile_view", mode);
+      applyViewModeStyles();
+      renderTable();
+    }
+
+    btnViewCards.addEventListener("click", () => setMobileViewMode("cards"));
+    btnViewList.addEventListener("click", () => setMobileViewMode("list"));
+
+    /**
+     * ============================================================================
+     * PHOTO PREVIEW HELPERS
+     * ============================================================================
+     */
+    function photoStackHTML(rec) {
+      const fotos = getFotos(rec);
+      if (!fotos.length) {
+        return `<span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-slate-50 border-2 border-dashed border-slate-200 text-slate-300" title="Sin fotografías">
+          <i class="fa-solid fa-image"></i>
+        </span>`;
+      }
+      return `<button type="button" onclick="openPhotoViewer('${rec.id}', 0)"
+        class="relative group cursor-pointer shrink-0" title="Ver ${fotos.length} fotografía(s)">
+        <img src="${fotos[0]}" alt="Fotografía ${rec.ubicacion}"
+          class="w-12 h-12 object-cover rounded-xl border-2 border-slate-300 shadow-xs group-hover:border-amber-500 transition-all" />
+        ${fotos.length > 1
+          ? `<span class="absolute -bottom-1.5 -right-1.5 bg-slate-900 text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full border-2 border-white flex items-center justify-center">${fotos.length}</span>`
+          : ""}
+      </button>`;
+    }
+
+    /**
+     * ============================================================================
+     * RENDER
+     * ============================================================================
+     */
     function renderTable() {
       updateStats();
       populateQuickKmDropdown();
+      applyViewModeStyles();
 
       const query = searchInput.value.trim().toLowerCase();
       const origenVal = filterOrigen.value;
@@ -1097,6 +1003,11 @@
 
       tableBody.innerHTML = "";
       mobileCardsContainer.innerHTML = "";
+      mobileCountBadge.textContent = filtered.length;
+
+      mobileCardsContainer.className = mobileViewMode === "cards"
+        ? "md:hidden no-print grid grid-cols-1 gap-3"
+        : "md:hidden no-print flex flex-col gap-2";
 
       if (filtered.length === 0) {
         emptyState.classList.remove("hidden");
@@ -1105,10 +1016,9 @@
       emptyState.classList.add("hidden");
 
       filtered.forEach((rec) => {
+        const fotos = getFotos(rec);
         const isNewRecord = rec.isOriginal === false;
-        const formattedLongitud = Number.isInteger(rec.longitud)
-          ? rec.longitud.toString()
-          : rec.longitud.toFixed(2).replace(/\.?0+$/, "");
+        const long = formatLongitud(rec.longitud);
 
         const newBadgeHTML = isNewRecord
           ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500 text-white shadow-xs">
@@ -1116,75 +1026,10 @@
             </span>`
           : "";
 
-        // 1. RENDER DESKTOP TABLE ROW
+        /* ---------------------------- DESKTOP ROW ---------------------------- */
         const tr = document.createElement("tr");
         tr.id = `row-${rec.id}`;
-        tr.className = `hover:bg-slate-50/90 transition-colors ${
-          isNewRecord ? "bg-emerald-50/35" : ""
-        } ${rec.id === highlightedRecordId ? "animate-row-highlight" : ""}`;
-
-        // --- Columna "Fotografía": solo acciones (ver / retomar / tomar) ---
-        let photoActionsHTML = "";
-        // --- Columna "Miniatura": vista previa de la imagen (si existe) ---
-        let thumbnailCellHTML = "";
-
-        if (rec.foto) {
-          photoActionsHTML = `
-            <div class="flex items-center justify-center gap-1.5">
-              <button
-                type="button"
-                onclick="openPhotoViewer('${rec.id}')"
-                title="Ver fotografía ampliada"
-                class="w-9 h-9 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center text-sm cursor-pointer no-print"
-              >
-                <i class="fa-solid fa-eye"></i>
-              </button>
-              <button
-                type="button"
-                onclick="triggerQuickRowCamera('${rec.id}')"
-                title="Retomar foto con cámara"
-                class="w-9 h-9 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 flex items-center justify-center text-sm cursor-pointer no-print"
-              >
-                <i class="fa-solid fa-camera-rotate"></i>
-              </button>
-            </div>
-          `;
-          thumbnailCellHTML = `
-            <button
-              type="button"
-              onclick="openPhotoViewer('${rec.id}')"
-              title="Ver fotografía ampliada"
-              class="group inline-block cursor-pointer align-middle"
-            >
-              <img
-                src="${rec.foto}"
-                alt="Miniatura ${rec.ubicacion}"
-                class="w-14 h-14 object-cover rounded-xl border-2 border-slate-300 shadow-xs group-hover:border-amber-500 group-hover:scale-105 transition-all"
-              />
-            </button>
-          `;
-        } else {
-          photoActionsHTML = `
-            <button
-              type="button"
-              onclick="triggerQuickRowCamera('${rec.id}')"
-              class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 active:bg-blue-200 text-blue-700 border border-blue-200 text-xs font-semibold transition cursor-pointer no-print"
-              title="Abrir cámara del celular para tomar foto"
-            >
-              <i class="fa-solid fa-camera"></i>
-              <span>Foto</span>
-            </button>
-            <span class="hidden print:inline text-xs text-slate-400">Sin foto</span>
-          `;
-          thumbnailCellHTML = `
-            <span
-              class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-slate-50 border-2 border-dashed border-slate-200 text-slate-300 align-middle"
-              title="Sin fotografía adjunta"
-            >
-              <i class="fa-solid fa-image text-lg"></i>
-            </span>
-          `;
-        }
+        tr.className = `hover:bg-slate-50/90 transition-colors ${isNewRecord ? "bg-emerald-50/35" : ""} ${rec.id === highlightedRecordId ? "animate-row-highlight" : ""}`;
 
         tr.innerHTML = `
           <td class="py-3 px-3 text-center font-bold ${isNewRecord ? "text-emerald-700 bg-emerald-100/60" : "text-slate-600 bg-slate-50/60"}">
@@ -1196,179 +1041,194 @@
               ${newBadgeHTML}
             </div>
           </td>
-          <td class="py-3 px-3 whitespace-nowrap">
-            ${getLadoBadgeHTML(rec.lado)}
-          </td>
-          <td class="py-3 px-3 whitespace-nowrap">
-            ${getTipoBadgeHTML(rec.tipo)}
-          </td>
+          <td class="py-3 px-3 whitespace-nowrap">${getLadoBadgeHTML(rec.lado)}</td>
+          <td class="py-3 px-3 whitespace-nowrap">${getTipoBadgeHTML(rec.tipo)}</td>
           <td class="py-3 px-3 text-right font-mono font-bold text-slate-800 whitespace-nowrap">
-            ${formattedLongitud} <span class="text-xs font-normal text-slate-400">m</span>
+            ${long} <span class="text-xs font-normal text-slate-400">m</span>
           </td>
-          <td class="py-3 px-3 text-slate-700 text-xs sm:text-sm">
-            ${rec.observacion}
-          </td>
-          <td class="py-3 px-3 text-center">
-            ${photoActionsHTML}
-          </td>
-          <td class="py-3 px-3 text-center">
-            ${thumbnailCellHTML}
+          <td class="py-3 px-3 text-slate-700 text-xs sm:text-sm">${rec.observacion}</td>
+          <td class="py-3 px-3">
+            <div class="flex items-center justify-center gap-2">
+              ${photoStackHTML(rec)}
+              <button type="button" onclick="triggerQuickRowCamera('${rec.id}')"
+                class="w-9 h-9 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 flex items-center justify-center text-sm cursor-pointer no-print"
+                title="Agregar fotografía">
+                <i class="fa-solid fa-camera"></i>
+              </button>
+            </div>
           </td>
           <td class="py-3 px-3 text-center whitespace-nowrap no-print">
             <div class="inline-flex items-center gap-1.5">
-              <button
-                type="button"
-                onclick="openInsertAfterModal('${rec.id}')"
+              <button type="button" onclick="openInsertAfterModal('${rec.id}')"
                 title="Insertar nuevo pase después de ${rec.ubicacion}"
-                class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer"
-              >
-                <i class="fa-solid fa-plus"></i>
-                <span class="hidden xl:inline">Intercalar</span>
+                class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer">
+                <i class="fa-solid fa-plus"></i><span class="hidden xl:inline">Intercalar</span>
               </button>
-              <button
-                type="button"
-                onclick="openEditModal('${rec.id}')"
-                title="Editar registro"
-                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer"
-              >
-                <i class="fa-solid fa-pen-to-square"></i>
-                <span class="hidden xl:inline">Editar</span>
+              <button type="button" onclick="openEditModal('${rec.id}')" title="Editar registro"
+                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer">
+                <i class="fa-solid fa-pen-to-square"></i><span class="hidden xl:inline">Editar</span>
               </button>
-              <button
-                type="button"
-                onclick="requestDeleteRecord('${rec.id}')"
-                title="Eliminar registro"
-                class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer"
-              >
-                <i class="fa-solid fa-trash-can"></i>
-                <span class="hidden xl:inline">Eliminar</span>
+              <button type="button" onclick="requestDeleteRecord('${rec.id}')" title="Eliminar registro"
+                class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold inline-flex items-center gap-1 transition cursor-pointer">
+                <i class="fa-solid fa-trash-can"></i><span class="hidden xl:inline">Eliminar</span>
               </button>
             </div>
           </td>
         `;
         tableBody.appendChild(tr);
 
-        // 2. RENDER MOBILE RESPONSIVE CARD (< 768px)
-        const card = document.createElement("article");
-        card.id = `card-${rec.id}`;
-        card.className = `bg-white rounded-2xl p-3.5 shadow-sm border ${
-          isNewRecord ? "border-emerald-400 ring-1 ring-emerald-200 bg-emerald-50/20" : "border-slate-200/90"
-        } space-y-3 ${rec.id === highlightedRecordId ? "animate-row-highlight" : ""}`;
+        /* ------------------------- MOBILE: CARD / LIST ------------------------ */
+        const highlightClass = rec.id === highlightedRecordId ? "animate-row-highlight" : "";
+        const actionIconBase = "flex items-center justify-center active:scale-95 transition cursor-pointer";
 
-        const mobilePhotoSection = rec.foto
-          ? `<div class="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onclick="openPhotoViewer('${rec.id}')"
-                class="w-16 h-16 rounded-xl overflow-hidden border-2 border-emerald-500 shadow-xs shrink-0 cursor-pointer"
-              >
-                <img src="${rec.foto}" alt="Foto ${rec.ubicacion}" class="w-full h-full object-cover" />
-              </button>
-            </div>`
+        const photoCountBadge = fotos.length
+          ? `<span class="absolute -top-1 -right-1 bg-white text-blue-700 text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full border border-blue-200 flex items-center justify-center shadow-xs">${fotos.length}</span>`
           : "";
 
-        card.innerHTML = `
-          <!-- Card Header: N° + Progresiva + NUEVO Badge + Lado -->
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex items-center gap-2.5 flex-wrap">
-              <span class="inline-flex items-center justify-center min-w-[2rem] h-8 px-2 rounded-xl font-extrabold text-xs ${
-                isNewRecord ? "bg-emerald-600 text-white" : "bg-slate-800 text-white"
-              }">
-                #${rec.numero}
-              </span>
-              <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-mono font-extrabold text-lg text-slate-900 leading-none">
-                    ${rec.ubicacion}
-                  </span>
-                  ${newBadgeHTML}
+        if (mobileViewMode === "cards") {
+          const thumbs = fotos.map((src, i) => `
+            <button type="button" onclick="openPhotoViewer('${rec.id}', ${i})"
+              class="relative shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 border-slate-200 active:scale-95 transition cursor-pointer shadow-xs">
+              <img src="${src}" alt="Foto ${i + 1}" class="w-full h-full object-cover" />
+            </button>
+          `).join("");
+
+          const card = document.createElement("article");
+          card.id = `card-${rec.id}`;
+          card.className = `bg-white rounded-2xl p-3.5 shadow-sm border ${isNewRecord ? "border-emerald-400 ring-1 ring-emerald-200 bg-emerald-50/20" : "border-slate-200/90"} space-y-3 ${highlightClass}`;
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 flex-wrap min-w-0">
+                <span class="inline-flex items-center justify-center min-w-[2rem] h-8 px-2 rounded-xl font-extrabold text-xs shrink-0 ${isNewRecord ? "bg-emerald-600 text-white" : "bg-slate-800 text-white"}">
+                  #${rec.numero}
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-mono font-extrabold text-lg text-slate-900 leading-none">${rec.ubicacion}</span>
+                    ${newBadgeHTML}
+                  </div>
+                  <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
+                    ${getLadoBadgeHTML(rec.lado)}
+                    ${getTipoBadgeHTML(rec.tipo)}
+                  </div>
                 </div>
-                <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
-                  ${getLadoBadgeHTML(rec.lado)}
-                  ${getTipoBadgeHTML(rec.tipo)}
-                </div>
+              </div>
+
+              <div class="text-right shrink-0 bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200">
+                <span class="block text-[10px] uppercase font-bold text-slate-400">Longitud</span>
+                <span class="font-mono font-extrabold text-sm text-slate-900">${long} m</span>
               </div>
             </div>
 
-            <div class="text-right shrink-0 bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200">
-              <span class="block text-[10px] uppercase font-bold text-slate-400">Longitud</span>
-              <span class="font-mono font-extrabold text-sm text-slate-900">${formattedLongitud} m</span>
-            </div>
-          </div>
-
-          <!-- Card Body: Observación + Photo Thumbnail if exists -->
-          <div class="flex items-center justify-between gap-3 bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
-            <div class="min-w-0 flex-1">
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
               <span class="block text-[10px] uppercase font-bold text-slate-400">Observación</span>
               <p class="text-xs font-semibold text-slate-700 leading-snug mt-0.5">${rec.observacion}</p>
             </div>
-            ${mobilePhotoSection}
-          </div>
 
-          <!-- Card Touch Action Bar (min 44px height buttons for easy field tapping) -->
-          <div class="grid grid-cols-4 gap-2 pt-0.5">
-            <button
-              type="button"
-              onclick="triggerQuickRowCamera('${rec.id}')"
-              class="min-h-[44px] px-2 py-2 rounded-xl ${
-                rec.foto
-                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                  : "bg-blue-600 text-white shadow-xs"
-              } font-bold text-xs flex flex-col sm:flex-row items-center justify-center gap-1 active:scale-95 transition cursor-pointer"
-            >
-              <i class="fa-solid fa-camera text-sm"></i>
-              <span>${rec.foto ? "Cambiar" : "Foto"}</span>
-            </button>
+            ${fotos.length ? `<div class="flex gap-2 overflow-x-auto scroll-thin pb-1">${thumbs}</div>` : ""}
 
-            <button
-              type="button"
-              onclick="openInsertAfterModal('${rec.id}')"
-              class="min-h-[44px] px-2 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs flex flex-col sm:flex-row items-center justify-center gap-1 active:scale-95 transition cursor-pointer"
-            >
-              <i class="fa-solid fa-plus text-sm"></i>
-              <span>Intercalar</span>
-            </button>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" onclick="triggerQuickRowCamera('${rec.id}')"
+                class="relative h-11 rounded-xl bg-blue-600 text-white shadow-xs ${actionIconBase} no-print"
+                title="Agregar fotografía" aria-label="Agregar fotografía">
+                <i class="fa-solid fa-camera"></i>
+                ${photoCountBadge}
+              </button>
+              <button type="button" onclick="openInsertAfterModal('${rec.id}')"
+                class="h-11 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 ${actionIconBase} no-print"
+                title="Intercalar registro" aria-label="Intercalar registro">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+              <button type="button" onclick="openEditModal('${rec.id}')"
+                class="h-11 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 ${actionIconBase} no-print"
+                title="Editar registro" aria-label="Editar registro">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button type="button" onclick="requestDeleteRecord('${rec.id}')"
+                class="h-11 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 ${actionIconBase} no-print"
+                title="Eliminar registro" aria-label="Eliminar registro">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          `;
+          mobileCardsContainer.appendChild(card);
 
-            <button
-              type="button"
-              onclick="openEditModal('${rec.id}')"
-              class="min-h-[44px] px-2 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs flex flex-col sm:flex-row items-center justify-center gap-1 active:scale-95 transition cursor-pointer"
-            >
-              <i class="fa-solid fa-pen-to-square text-sm"></i>
-              <span>Editar</span>
-            </button>
+        } else {
+          /* ------------------------------ LIST MODE ------------------------------ */
+          const listItem = document.createElement("article");
+          listItem.id = `card-${rec.id}`;
+          listItem.className = `bg-white rounded-xl p-2.5 shadow-sm border ${isNewRecord ? "border-emerald-400 ring-1 ring-emerald-200" : "border-slate-200/90"} flex items-center gap-2.5 ${highlightClass}`;
 
-            <button
-              type="button"
-              onclick="requestDeleteRecord('${rec.id}')"
-              class="min-h-[44px] px-2 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs flex flex-col sm:flex-row items-center justify-center gap-1 active:scale-95 transition cursor-pointer"
-            >
-              <i class="fa-solid fa-trash-can text-sm"></i>
-              <span>Eliminar</span>
-            </button>
-          </div>
-        `;
-        mobileCardsContainer.appendChild(card);
+          const thumbHTML = fotos.length
+            ? `<button type="button" onclick="openPhotoViewer('${rec.id}', 0)"
+                 class="relative shrink-0 w-12 h-12 rounded-lg overflow-hidden border-2 border-slate-200 active:scale-95 transition cursor-pointer">
+                 <img src="${fotos[0]}" alt="Foto" class="w-full h-full object-cover" />
+                 ${fotos.length > 1 ? `<span class="absolute bottom-0 right-0 bg-slate-900/85 text-white text-[9px] font-bold px-1 rounded-tl-md">${fotos.length}</span>` : ""}
+               </button>`
+            : `<span class="shrink-0 w-12 h-12 rounded-lg bg-slate-50 border-2 border-dashed border-slate-200 text-slate-300 flex items-center justify-center">
+                 <i class="fa-solid fa-image text-xs"></i>
+               </span>`;
+
+          listItem.innerHTML = `
+            <span class="shrink-0 inline-flex items-center justify-center min-w-[1.75rem] h-7 px-1.5 rounded-lg font-extrabold text-[11px] ${isNewRecord ? "bg-emerald-600 text-white" : "bg-slate-800 text-white"}">
+              ${rec.numero}
+            </span>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-mono font-extrabold text-sm text-slate-900 leading-none">${rec.ubicacion}</span>
+                ${isNewRecord ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-emerald-500 text-white">Nuevo</span>` : ""}
+                ${getLadoBadgeHTML(rec.lado, true)}
+              </div>
+              <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                ${getTipoBadgeHTML(rec.tipo, true)}
+                <span class="text-[10px] font-mono font-bold text-slate-500">${long} m</span>
+              </div>
+              <p class="mt-1 text-[11px] text-slate-500 leading-snug truncate" title="${rec.observacion}">${rec.observacion}</p>
+            </div>
+
+            ${thumbHTML}
+
+            <div class="shrink-0 grid grid-cols-2 gap-1 no-print">
+              <button type="button" onclick="triggerQuickRowCamera('${rec.id}')"
+                class="w-8 h-8 rounded-lg bg-blue-600 text-white ${actionIconBase}"
+                title="Agregar fotografía" aria-label="Agregar fotografía">
+                <i class="fa-solid fa-camera text-[11px]"></i>
+              </button>
+              <button type="button" onclick="openInsertAfterModal('${rec.id}')"
+                class="w-8 h-8 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 ${actionIconBase}"
+                title="Intercalar registro" aria-label="Intercalar registro">
+                <i class="fa-solid fa-plus text-[11px]"></i>
+              </button>
+              <button type="button" onclick="openEditModal('${rec.id}')"
+                class="w-8 h-8 rounded-lg bg-slate-100 text-slate-800 border border-slate-300 ${actionIconBase}"
+                title="Editar registro" aria-label="Editar registro">
+                <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+              </button>
+              <button type="button" onclick="requestDeleteRecord('${rec.id}')"
+                class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 ${actionIconBase}"
+                title="Eliminar registro" aria-label="Eliminar registro">
+                <i class="fa-solid fa-trash-can text-[11px]"></i>
+              </button>
+            </div>
+          `;
+          mobileCardsContainer.appendChild(listItem);
+        }
       });
 
-      // Scroll smoothly to newly added/edited row or card if present
+      // Smooth scroll to highlighted record
       if (highlightedRecordId) {
         const isMobile = window.innerWidth < 768;
-        const targetEl = document.getElementById(
-          isMobile ? `card-${highlightedRecordId}` : `row-${highlightedRecordId}`
-        );
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-        setTimeout(() => {
-          highlightedRecordId = null;
-        }, 2800);
+        const targetEl = document.getElementById(isMobile ? `card-${highlightedRecordId}` : `row-${highlightedRecordId}`);
+        if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => { highlightedRecordId = null; }, 2800);
       }
     }
 
     /**
      * ============================================================================
-     * MODAL & FORM INTERACTION LOGIC
+     * MODAL FORM LOGIC
      * ============================================================================
      */
     function updateProgresivaLivePreview() {
@@ -1388,7 +1248,6 @@
       }
     });
 
-    // Auto-suggest matching observation when Tipo changes (still editable by user)
     inputTipo.addEventListener("change", () => {
       const val = inputTipo.value;
       if (val === "Pase Vehicular") {
@@ -1403,39 +1262,72 @@
       }
     });
 
-    function setModalPhotoPreview(dataUrl) {
-      currentModalPhoto = dataUrl;
-      if (dataUrl) {
-        modalPhotoPreviewImg.src = dataUrl;
-        modalPhotoPreviewWrapper.classList.remove("hidden");
-      } else {
-        modalPhotoPreviewImg.src = "";
-        modalPhotoPreviewWrapper.classList.add("hidden");
-      }
+    /* ------------------------- MODAL PHOTO GALLERY ------------------------- */
+    function renderModalPhotoGrid() {
+      modalPhotoCount.textContent = `${currentModalPhotos.length} / ${MAX_PHOTOS_PER_RECORD}`;
+      modalPhotoCount.className = currentModalPhotos.length >= MAX_PHOTOS_PER_RECORD
+        ? "text-[11px] font-bold text-rose-600"
+        : "text-[11px] font-bold text-slate-500";
+
+      modalPhotoGrid.innerHTML = currentModalPhotos.map((src, i) => `
+        <div class="relative aspect-square rounded-xl overflow-hidden border-2 border-slate-300 bg-slate-100 shadow-xs">
+          <img src="${src}" alt="Fotografía ${i + 1}" class="w-full h-full object-cover" />
+          <span class="absolute top-1 left-1 bg-slate-900/80 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">${i + 1}</span>
+          <button type="button" data-photo-index="${i}"
+            class="btn-remove-modal-photo absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[10px] flex items-center justify-center shadow cursor-pointer"
+            title="Quitar esta fotografía" aria-label="Quitar esta fotografía">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join("");
     }
 
-    async function handleModalImageSelection(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        showToast("Procesando fotografía...", "info");
-        const compressed = await compressImageFile(file);
-        setModalPhotoPreview(compressed);
-        showToast("Fotografía lista para guardar", "success");
-      } catch (err) {
-        showToast(err.message || "No se pudo cargar la imagen", "error");
-      } finally {
-        event.target.value = "";
-      }
-    }
-
-    inputCameraCapture.addEventListener("change", handleModalImageSelection);
-    inputGalleryUpload.addEventListener("change", handleModalImageSelection);
-
-    btnRemoveModalPhoto.addEventListener("click", () => {
-      setModalPhotoPreview(null);
+    modalPhotoGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-remove-modal-photo");
+      if (!btn) return;
+      const idx = Number(btn.dataset.photoIndex);
+      currentModalPhotos.splice(idx, 1);
+      renderModalPhotoGrid();
     });
 
+    function setModalPhotos(arr) {
+      currentModalPhotos = Array.isArray(arr) ? arr.slice(0, MAX_PHOTOS_PER_RECORD) : [];
+      renderModalPhotoGrid();
+    }
+
+    async function handleModalImageSelection(event, multiple = false) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = "";
+      if (!files.length) return;
+
+      const disponibles = MAX_PHOTOS_PER_RECORD - currentModalPhotos.length;
+      if (disponibles <= 0) {
+        showToast(`Límite de ${MAX_PHOTOS_PER_RECORD} fotografías alcanzado.`, "error");
+        return;
+      }
+
+      const aProcesar = files.slice(0, disponibles);
+      if (files.length > disponibles) {
+        showToast(`Solo se agregarán ${disponibles} foto(s) (límite ${MAX_PHOTOS_PER_RECORD}).`, "info");
+      }
+
+      try {
+        showToast(aProcesar.length > 1 ? "Procesando fotografías..." : "Procesando fotografía...", "info");
+        for (const file of aProcesar) {
+          const compressed = await compressImageFile(file);
+          currentModalPhotos.push(compressed);
+          renderModalPhotoGrid();
+        }
+        showToast(`${aProcesar.length} fotografía(s) lista(s)`, "success");
+      } catch (err) {
+        showToast(err.message || "No se pudo cargar la imagen", "error");
+      }
+    }
+
+    inputCameraCapture.addEventListener("change", (e) => handleModalImageSelection(e, false));
+    inputGalleryUpload.addEventListener("change", (e) => handleModalImageSelection(e, true));
+
+    /* ----------------------------- OPEN MODALS ----------------------------- */
     function openNewModal() {
       editRecordId.value = "";
       modalTitle.textContent = "Registrar Nuevo Pase / Acceso";
@@ -1449,14 +1341,13 @@
       inputTipo.value = "Pase Peatonal";
       inputLongitud.value = "1.5";
       inputObservacion.value = "Pase peatonal para vivienda";
-      setModalPhotoPreview(null);
+      setModalPhotos([]);
       updateProgresivaLivePreview();
 
       recordModal.classList.remove("hidden");
       setTimeout(() => inputKm.focus(), 100);
     }
 
-    // Opens modal pre-configured to insert right between row `recordId` and the next row
     window.openInsertAfterModal = function (recordId) {
       const idx = records.findIndex((r) => r.id === recordId);
       if (idx === -1) return;
@@ -1471,7 +1362,6 @@
       insertBetweenBanner.classList.remove("hidden");
       if (nextRec) {
         insertBetweenRangeText.textContent = `Entre ${currentRec.ubicacion} (${currentRec.lado}) y ${nextRec.ubicacion} (${nextRec.lado})`;
-        // Pre-fill midpoint progressive to save field typing!
         const midTotal = Math.round(((currentRec.totalMeters + nextRec.totalMeters) / 2) * 100) / 100;
         const midKm = Math.floor(midTotal / 1000);
         const midMeters = Math.round((midTotal % 1000) * 100) / 100;
@@ -1488,7 +1378,7 @@
       inputTipo.value = "Pase Peatonal";
       inputLongitud.value = "1.5";
       inputObservacion.value = "Pase peatonal para vivienda";
-      setModalPhotoPreview(null);
+      setModalPhotos([]);
       updateProgresivaLivePreview();
 
       recordModal.classList.remove("hidden");
@@ -1511,21 +1401,19 @@
       inputTipo.value = rec.tipo;
       inputLongitud.value = rec.longitud;
       inputObservacion.value = rec.observacion;
-      setModalPhotoPreview(rec.foto || null);
+      setModalPhotos(getFotos(rec));
       updateProgresivaLivePreview();
 
       recordModal.classList.remove("hidden");
     };
 
-    function closeModal() {
-      recordModal.classList.add("hidden");
-    }
+    function closeModal() { recordModal.classList.add("hidden"); }
 
     document.getElementById("btnOpenModalNew").addEventListener("click", openNewModal);
     document.getElementById("btnCloseModal").addEventListener("click", closeModal);
     document.getElementById("btnCancelModal").addEventListener("click", closeModal);
 
-    // Handle Form Submission (Add, Intercalate, or Edit)
+    /* -------------------------------- SUBMIT -------------------------------- */
     recordForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
@@ -1554,7 +1442,6 @@
       const existingId = editRecordId.value;
 
       if (existingId) {
-        // Update existing record
         records = records.map((r) => {
           if (r.id !== existingId) return r;
           return {
@@ -1567,13 +1454,12 @@
             tipo: inputTipo.value,
             longitud: longitudRaw,
             observacion: inputObservacion.value,
-            foto: currentModalPhoto,
+            fotos: currentModalPhotos.slice(),
           };
         });
         highlightedRecordId = existingId;
         showToast(`Registro actualizado y ordenado (${formattedProg})`, "success");
       } else {
-        // Insert new record marked explicitly as isOriginal: false
         const newId = `rec_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         records.push({
           id: newId,
@@ -1585,7 +1471,7 @@
           tipo: inputTipo.value,
           longitud: longitudRaw,
           observacion: inputObservacion.value,
-          foto: currentModalPhoto,
+          fotos: currentModalPhotos.slice(),
           isOriginal: false,
           createdAt: Date.now(),
         });
@@ -1593,7 +1479,6 @@
         showToast(`Pase ${formattedProg} agregado y ordenado`, "success");
       }
 
-      // Sort strictly by progresiva and renumber 1..N
       records = sortAndNumberRecords(records);
       await saveRecordsToStorage(records);
       closeModal();
@@ -1602,10 +1487,15 @@
 
     /**
      * ============================================================================
-     * DIRECT ROW CAMERA CAPTURE & PHOTO VIEWER
+     * QUICK ROW CAMERA (append)
      * ============================================================================
      */
     window.triggerQuickRowCamera = function (recordId) {
+      const rec = records.find((r) => r.id === recordId);
+      if (rec && getFotos(rec).length >= MAX_PHOTOS_PER_RECORD) {
+        showToast(`Este registro ya tiene ${MAX_PHOTOS_PER_RECORD} fotografías.`, "error");
+        return;
+      }
       quickCameraTargetRecordId = recordId;
       quickRowCameraInput.click();
     };
@@ -1619,53 +1509,127 @@
       try {
         showToast("Guardando fotografía...", "info");
         const compressed = await compressImageFile(file);
-        records = records.map((r) => (r.id === targetId ? { ...r, foto: compressed } : r));
+        records = records.map((r) => {
+          if (r.id !== targetId) return r;
+          const fotos = getFotos(r).slice();
+          if (fotos.length >= MAX_PHOTOS_PER_RECORD) return r;
+          fotos.push(compressed);
+          return { ...r, fotos };
+        });
         await saveRecordsToStorage(records);
         highlightedRecordId = targetId;
         renderTable();
-        showToast("Fotografía adjuntada correctamente", "success");
+        showToast("Fotografía agregada correctamente", "success");
 
-        // If photo viewer was open for this record, refresh its image
         if (!photoViewerModal.classList.contains("hidden") && viewerActiveRecordId === targetId) {
-          viewerImage.src = compressed;
+          const rec = records.find((r) => r.id === targetId);
+          viewerIndex = Math.max(0, getFotos(rec).length - 1);
+          renderViewer();
         }
       } catch (err) {
         showToast("Error al capturar fotografía", "error");
       }
     });
 
-    window.openPhotoViewer = function (recordId) {
+    /**
+     * ============================================================================
+     * PHOTO VIEWER (GALLERY)
+     * ============================================================================
+     */
+    function renderViewer() {
+      const rec = records.find((r) => r.id === viewerActiveRecordId);
+      if (!rec) { closeViewer(); return; }
+
+      const fotos = getFotos(rec);
+      if (!fotos.length) { closeViewer(); return; }
+
+      if (viewerIndex >= fotos.length) viewerIndex = fotos.length - 1;
+      if (viewerIndex < 0) viewerIndex = 0;
+
+      viewerTitle.textContent = `N° ${rec.numero} — ${rec.ubicacion}`;
+      viewerSubtitle.textContent = `${rec.lado} · ${rec.tipo} · ${formatLongitud(rec.longitud)} m`;
+      viewerImage.src = fotos[viewerIndex];
+      viewerCounter.textContent = `${viewerIndex + 1} / ${fotos.length}`;
+
+      const multiple = fotos.length > 1;
+      viewerCounter.classList.toggle("hidden", !multiple);
+      btnViewerPrev.classList.toggle("hidden", !multiple);
+      btnViewerNext.classList.toggle("hidden", !multiple);
+      viewerThumbs.classList.toggle("hidden", !multiple);
+
+      viewerThumbs.innerHTML = fotos.map((src, i) => `
+        <button type="button" onclick="setViewerIndex(${i})"
+          class="shrink-0 w-12 h-12 rounded-lg overflow-hidden border-2 transition cursor-pointer ${i === viewerIndex ? "border-amber-400 opacity-100" : "border-slate-700 opacity-55 hover:opacity-90"}">
+          <img src="${src}" alt="Miniatura ${i + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join("");
+    }
+
+    window.setViewerIndex = function (i) {
+      viewerIndex = i;
+      renderViewer();
+    };
+
+    function closeViewer() {
+      photoViewerModal.classList.add("hidden");
+      viewerActiveRecordId = null;
+      viewerIndex = 0;
+    }
+
+    window.openPhotoViewer = function (recordId, index = 0) {
       const rec = records.find((r) => r.id === recordId);
-      if (!rec || !rec.foto) return;
+      if (!rec || !getFotos(rec).length) return;
       viewerActiveRecordId = recordId;
-      viewerTitle.textContent = `N° ${rec.numero} — Progresiva ${rec.ubicacion}`;
-      viewerSubtitle.textContent = `${rec.lado} | ${rec.tipo} | Longitud: ${rec.longitud} m | ${rec.observacion}`;
-      viewerImage.src = rec.foto;
+      viewerIndex = index;
+      renderViewer();
       photoViewerModal.classList.remove("hidden");
     };
 
-    document.getElementById("btnCloseViewer").addEventListener("click", () => {
-      photoViewerModal.classList.add("hidden");
-      viewerActiveRecordId = null;
+    document.getElementById("btnCloseViewer").addEventListener("click", closeViewer);
+
+    btnViewerPrev.addEventListener("click", () => {
+      const rec = records.find((r) => r.id === viewerActiveRecordId);
+      if (!rec) return;
+      const total = getFotos(rec).length;
+      viewerIndex = (viewerIndex - 1 + total) % total;
+      renderViewer();
+    });
+
+    btnViewerNext.addEventListener("click", () => {
+      const rec = records.find((r) => r.id === viewerActiveRecordId);
+      if (!rec) return;
+      const total = getFotos(rec).length;
+      viewerIndex = (viewerIndex + 1) % total;
+      renderViewer();
     });
 
     btnRetakeFromViewer.addEventListener("click", () => {
-      if (viewerActiveRecordId) {
-        triggerQuickRowCamera(viewerActiveRecordId);
-      }
+      if (viewerActiveRecordId) triggerQuickRowCamera(viewerActiveRecordId);
     });
 
     btnDeletePhotoFromViewer.addEventListener("click", () => {
       if (!viewerActiveRecordId) return;
       const targetId = viewerActiveRecordId;
+      const idxToRemove = viewerIndex;
+
       openConfirmDialog(
         "Eliminar fotografía",
-        "¿Deseas quitar la fotografía de este registro? Los datos de la progresiva se mantendrán.",
+        "¿Deseas quitar esta fotografía del registro? Las demás se mantendrán.",
         async () => {
-          records = records.map((r) => (r.id === targetId ? { ...r, foto: null } : r));
+          records = records.map((r) => {
+            if (r.id !== targetId) return r;
+            const fotos = getFotos(r).slice();
+            fotos.splice(idxToRemove, 1);
+            return { ...r, fotos };
+          });
           await saveRecordsToStorage(records);
-          photoViewerModal.classList.add("hidden");
-          viewerActiveRecordId = null;
+          const rec = records.find((r) => r.id === targetId);
+          if (!rec || !getFotos(rec).length) {
+            closeViewer();
+          } else {
+            viewerIndex = Math.min(idxToRemove, getFotos(rec).length - 1);
+            renderViewer();
+          }
           renderTable();
           showToast("Fotografía eliminada", "info");
         }
@@ -1674,7 +1638,7 @@
 
     /**
      * ============================================================================
-     * DELETE & RESTORE INITIAL 59 RECORDS
+     * DELETE & RESTORE
      * ============================================================================
      */
     window.requestDeleteRecord = function (recordId) {
@@ -1696,7 +1660,7 @@
     document.getElementById("btnRestoreDefault").addEventListener("click", () => {
       openConfirmDialog(
         "Restaurar los 59 datos iniciales",
-        "Se reemplazarán los registros actuales y volverán los 59 datos originales. ¿Deseas continuar?",
+        "Se reemplazarán los registros actuales y volverán los 59 datos originales (incluidas las fotografías). ¿Deseas continuar?",
         async () => {
           records = buildInitialDataset();
           await saveRecordsToStorage(records);
@@ -1712,11 +1676,11 @@
 
     /**
      * ============================================================================
-     * EXPORT TO EXCEL (CSV WITH UTF-8 BOM) & PRINT
+     * EXPORT & PRINT
      * ============================================================================
      */
     document.getElementById("btnExportCSV").addEventListener("click", () => {
-      const headers = ["N°", "Origen", "Ubicación (Km)", "Lado", "Tipo", "Longitud (m)", "Observación", "Fotografía"];
+      const headers = ["N°", "Origen", "Ubicación (Km)", "Lado", "Tipo", "Longitud (m)", "Observación", "N° Fotografías"];
       const rows = records.map((r) => [
         r.numero,
         `"${r.isOriginal === false ? "NUEVO AGREGADO" : "Lista Original"}"`,
@@ -1724,14 +1688,11 @@
         `"${r.lado}"`,
         `"${r.tipo}"`,
         r.longitud,
-        `"${r.observacion.replace(/"/g, '""')}"`,
-        `"${r.foto ? "Con fotografía adjunta" : "Sin fotografía"}"`,
+        `"${String(r.observacion).replace(/"/g, '""')}"`,
+        getFotos(r).length,
       ]);
 
-      const csvContent =
-        "\uFEFF" +
-        [headers.join(","), ...rows.map((e) => e.join(","))].join("\r\n");
-
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((e) => e.join(","))].join("\r\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -1746,13 +1707,11 @@
       showToast("Archivo Excel (CSV) descargado", "success");
     });
 
-    document.getElementById("btnPrintReport").addEventListener("click", () => {
-      window.print();
-    });
+    document.getElementById("btnPrintReport").addEventListener("click", () => window.print());
 
     /**
      * ============================================================================
-     * FILTER LISTENERS & INITIALIZATION
+     * FILTERS & BACKDROP
      * ============================================================================
      */
     searchInput.addEventListener("input", renderTable);
@@ -1760,22 +1719,33 @@
     filterLado.addEventListener("change", renderTable);
     filterTipo.addEventListener("change", renderTable);
 
-    // Close modals when clicking backdrop
-    recordModal.addEventListener("click", (e) => {
-      if (e.target === recordModal) closeModal();
-    });
-    photoViewerModal.addEventListener("click", (e) => {
-      if (e.target === photoViewerModal) {
-        photoViewerModal.classList.add("hidden");
-        viewerActiveRecordId = null;
-      }
+    recordModal.addEventListener("click", (e) => { if (e.target === recordModal) closeModal(); });
+    photoViewerModal.addEventListener("click", (e) => { if (e.target === photoViewerModal) closeViewer(); });
+
+    // Keyboard navigation for the gallery
+    document.addEventListener("keydown", (e) => {
+      if (photoViewerModal.classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft") btnViewerPrev.click();
+      if (e.key === "ArrowRight") btnViewerNext.click();
+      if (e.key === "Escape") closeViewer();
     });
 
-    // Boot application
+    /**
+     * ============================================================================
+     * BOOT
+     * ============================================================================
+     */
     (async function initApp() {
+      applyViewModeStyles();
+
       const saved = await loadRecordsFromStorage();
       if (saved && saved.length > 0) {
-        records = sortAndNumberRecords(saved);
+        const normalized = saved.map(normalizeRecord);
+        records = sortAndNumberRecords(normalized);
+
+        // Persist migration to the new multi-photo schema
+        const needsMigration = saved.some((r) => r.foto !== undefined || !Array.isArray(r.fotos));
+        if (needsMigration) await saveRecordsToStorage(records);
       } else {
         records = buildInitialDataset();
         await saveRecordsToStorage(records);
