@@ -67,24 +67,34 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
         <button
           id="btnOpenModalNew"
           type="button"
           class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl shadow transition cursor-pointer"
         >
           <i class="fa-solid fa-plus"></i>
-          <span>Nuevo Registro</span>
+          <span>Nuevo</span>
+        </button>
+
+        <button
+          id="btnExportWord"
+          type="button"
+          title="Exportar a Word (Formato Fotográfico)"
+          class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-semibold text-sm px-3.5 py-2.5 rounded-xl shadow transition cursor-pointer"
+        >
+          <i class="fa-solid fa-file-word"></i>
+          <span class="hidden md:inline">Word</span>
         </button>
 
         <button
           id="btnExportCSV"
           type="button"
-          title="Exportar a Excel (CSV)"
+          title="Exportar a Excel con enlaces de fotos"
           class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold text-sm px-3.5 py-2.5 rounded-xl shadow transition cursor-pointer"
         >
           <i class="fa-solid fa-file-excel"></i>
-          <span class="hidden md:inline">Excel / CSV</span>
+          <span class="hidden md:inline">Excel</span>
         </button>
 
         <button
@@ -665,11 +675,8 @@
       return sorted.map((rec, idx) => ({ ...rec, numero: idx + 1 }));
     }
 
-    // Normaliza cualquier registro antiguo (foto única) al nuevo modelo (fotos múltiples)
     function normalizeRecord(r) {
-      const fotos = Array.isArray(r.fotos)
-        ? r.fotos.filter(Boolean)
-        : (r.foto ? [r.foto] : []);
+      const fotos = Array.isArray(r.fotos) ? r.fotos.filter(Boolean) : (r.foto ? [r.foto] : []);
       const copy = { ...r, fotos };
       delete copy.foto;
       return copy;
@@ -752,11 +759,9 @@
     let currentModalPhotos = [];
     let quickCameraTargetRecordId = null;
 
-    // Viewer state
     let viewerActiveRecordId = null;
     let viewerIndex = 0;
 
-    // Mobile view mode
     let mobileViewMode = localStorage.getItem("pases_mobile_view") || "cards";
 
     const tableBody = document.getElementById("recordsTableBody");
@@ -851,7 +856,7 @@
 
     /**
      * ============================================================================
-     * STATS
+     * STATS & BADGES
      * ============================================================================
      */
     function updateStats() {
@@ -886,11 +891,6 @@
       });
     }
 
-    /**
-     * ============================================================================
-     * BADGES
-     * ============================================================================
-     */
     function getTipoBadgeHTML(tipo, compact = false) {
       const size = compact ? "text-[10px] px-2 py-0.5" : "text-xs px-2.5 py-1";
       if (tipo === "Pase Vehicular") {
@@ -924,11 +924,6 @@
       return Number.isInteger(val) ? String(val) : Number(val).toFixed(2).replace(/\.?0+$/, "");
     }
 
-    /**
-     * ============================================================================
-     * MOBILE VIEW MODE
-     * ============================================================================
-     */
     const VIEW_BTN_ACTIVE = "bg-slate-900 text-white shadow";
     const VIEW_BTN_INACTIVE = "text-slate-500 hover:text-slate-800 hover:bg-slate-100";
     const btnViewCards = document.getElementById("btnViewCards");
@@ -951,11 +946,6 @@
     btnViewCards.addEventListener("click", () => setMobileViewMode("cards"));
     btnViewList.addEventListener("click", () => setMobileViewMode("list"));
 
-    /**
-     * ============================================================================
-     * PHOTO PREVIEW HELPERS
-     * ============================================================================
-     */
     function photoStackHTML(rec) {
       const fotos = getFotos(rec);
       if (!fotos.length) {
@@ -1295,7 +1285,7 @@
       renderModalPhotoGrid();
     }
 
-    async function handleModalImageSelection(event, multiple = false) {
+    async function handleModalImageSelection(event) {
       const files = Array.from(event.target.files || []);
       event.target.value = "";
       if (!files.length) return;
@@ -1324,8 +1314,8 @@
       }
     }
 
-    inputCameraCapture.addEventListener("change", (e) => handleModalImageSelection(e, false));
-    inputGalleryUpload.addEventListener("change", (e) => handleModalImageSelection(e, true));
+    inputCameraCapture.addEventListener("change", handleModalImageSelection);
+    inputGalleryUpload.addEventListener("change", handleModalImageSelection);
 
     /* ----------------------------- OPEN MODALS ----------------------------- */
     function openNewModal() {
@@ -1676,35 +1666,196 @@
 
     /**
      * ============================================================================
-     * EXPORT & PRINT
+     * EXPORT TO WORD (A4 Format - First Photo Only - 12.3cm Width)
      * ============================================================================
      */
-    document.getElementById("btnExportCSV").addEventListener("click", () => {
-      const headers = ["N°", "Origen", "Ubicación (Km)", "Lado", "Tipo", "Longitud (m)", "Observación", "N° Fotografías"];
-      const rows = records.map((r) => [
-        r.numero,
-        `"${r.isOriginal === false ? "NUEVO AGREGADO" : "Lista Original"}"`,
-        `"${r.ubicacion}"`,
-        `"${r.lado}"`,
-        `"${r.tipo}"`,
-        r.longitud,
-        `"${String(r.observacion).replace(/"/g, '""')}"`,
-        getFotos(r).length,
-      ]);
+    document.getElementById("btnExportWord").addEventListener("click", () => {
+      let tableRows = "";
 
-      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((e) => e.join(","))].join("\r\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      records.forEach((rec) => {
+        const fotos = getFotos(rec);
+        const long = formatLongitud(rec.longitud);
+        
+        // Solo tomamos la primera foto si existe
+        const primeraFoto = fotos.length > 0 ? fotos[0] : null;
+
+        let imageCell = "";
+        if (primeraFoto) {
+          // Ancho forzado a 12.3 cm exactos según el requerimiento
+          imageCell = `<img src="${primeraFoto}" style="width: 12.3cm; max-width: 100%; height: auto; display: block;" />`;
+        } else {
+          imageCell = `<div style="padding: 40px; text-align: center; color: #888; font-style: italic; font-family: Arial, sans-serif; font-size: 10pt;">Sin fotografía adjunta</div>`;
+        }
+
+        // Título de la foto usando el NÚMERO DE REGISTRO (rec.numero)
+        tableRows += `
+          <table style="width: 18cm; border-collapse: collapse; margin-bottom: 15px; page-break-inside: avoid;">
+            <tr>
+              <td style="width: 5.7cm; vertical-align: top; padding: 10px; border: 1px solid #000; font-family: Arial, sans-serif;">
+                <div style="margin-bottom: 10px; font-size: 12pt; font-weight: bold;">FOTOGRAFÍA ${rec.numero}</div>
+                <div style="font-size: 10pt; line-height: 1.4;">
+                  <b>Progresiva:</b> ${rec.ubicacion}<br>
+                  <b>Lado:</b> ${rec.lado}<br>
+                  <b>Tipo:</b> ${rec.tipo}<br>
+                  <b>Longitud:</b> ${long} m<br>
+                  <b>Observación:</b> ${rec.observacion}
+                </div>
+              </td>
+              <td style="width: 12.3cm; vertical-align: middle; padding: 0; border: 1px solid #000; text-align: center;">
+                ${imageCell}
+              </td>
+            </tr>
+          </table>
+        `;
+      });
+
+      const html = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset='utf-8'>
+          <title>Reporte Fotográfico</title>
+          <style>
+            /* A4: 21cm x 29.7cm. Margen 1.5cm. Área útil: 18cm */
+            @page {
+              size: 21.0cm 29.7cm;
+              margin: 1.5cm;
+            }
+            body {
+              font-family: 'Arial', sans-serif;
+            }
+            table {
+              border-collapse: collapse;
+              width: 18cm;
+              page-break-inside: avoid;
+            }
+            td {
+              border: 1px solid #000;
+            }
+          </style>
+        </head>
+        <body>
+          <h2 style="text-align: center; font-family: Arial, sans-serif; margin-bottom: 20px;">INVENTARIO DE PASES Y ACCESOS VIALES</h2>
+          ${tableRows}
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       const dateStamp = new Date().toISOString().slice(0, 10);
       link.href = url;
-      link.setAttribute("download", `Inventario_Pases_Viales_${dateStamp}.csv`);
+      link.setAttribute("download", `Reporte_Fotografico_${dateStamp}.doc`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      showToast("Archivo Excel (CSV) descargado", "success");
+      showToast("Documento Word generado correctamente", "success");
+    });
+
+    /**
+     * ============================================================================
+     * EXPORT TO EXCEL (With Download Links)
+     * ============================================================================
+     */
+    document.getElementById("btnExportCSV").addEventListener("click", () => {
+      let tableHTML = `
+        <table border="1" cellpadding="5" cellspacing="0" style="font-family: Arial, sans-serif; font-size: 11pt; text-align: left; border-collapse: collapse;">
+          <thead>
+            <tr style="background-color: #1e293b; color: white;">
+              <th>N°</th>
+              <th>Origen</th>
+              <th>Ubicación (Km)</th>
+              <th>Lado</th>
+              <th>Tipo</th>
+              <th>Longitud (m)</th>
+              <th>Observación</th>
+              <th>Fotografías (Enlaces de descarga)</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      records.forEach((r) => {
+        const fotos = getFotos(r);
+        let linksHTML = "";
+
+        if (fotos.length === 0) {
+          linksHTML = `<span style="color: #888;">Sin fotografía</span>`;
+        } else {
+          linksHTML = fotos.map((foto, i) => {
+            // Genera un nombre de archivo único y seguro
+            const safeUbicacion = r.ubicacion.replace(/[^a-zA-Z0-9]/g, "_");
+            const fileName = `Foto_${r.numero}_${safeUbicacion}_${i + 1}.jpg`;
+            // Enlaces de descarga directos con atributo HTML5 download
+            return `<a href="${foto}" download="${fileName}" style="color: #2563eb; text-decoration: underline; margin-right: 10px;">📸 Descargar Foto ${i + 1}</a>`;
+          }).join("");
+        }
+
+        tableHTML += `
+          <tr>
+            <td style="text-align: center;">${r.numero}</td>
+            <td>${r.isOriginal === false ? "NUEVO AGREGADO" : "Lista Original"}</td>
+            <td>${r.ubicacion}</td>
+            <td>${r.lado}</td>
+            <td>${r.tipo}</td>
+            <td style="text-align: right;">${r.longitud}</td>
+            <td>${r.observacion}</td>
+            <td>${linksHTML}</td>
+          </tr>
+        `;
+      });
+
+      tableHTML += `
+          </tbody>
+        </table>
+      `;
+
+      // Envolver en HTML para que Excel lo reconozca como hoja de cálculo
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8">
+          <!--[if gte mso 9]>
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>Inventario</x:Name>
+                  <x:WorksheetOptions>
+                    <x:DisplayGridlines/>
+                  </x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+          <![endif]-->
+          <style>
+            table { border-collapse: collapse; }
+            th, td { border: 1px solid #cbd5e1; padding: 8px; }
+            th { background-color: #1e293b; color: #ffffff; font-weight: bold; }
+          </style>
+        </head>
+        <body>
+          ${tableHTML}
+        </body>
+        </html>
+      `;
+
+      // Usamos application/vnd.ms-excel para que se abra nativamente en Excel
+      const blob = new Blob(['\ufeff', html], { type: "application/vnd.ms-excel" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.setAttribute("download", `Inventario_Pases_${dateStamp}.xls`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast("Archivo Excel generado con enlaces", "success");
     });
 
     document.getElementById("btnPrintReport").addEventListener("click", () => window.print());
@@ -1722,7 +1873,6 @@
     recordModal.addEventListener("click", (e) => { if (e.target === recordModal) closeModal(); });
     photoViewerModal.addEventListener("click", (e) => { if (e.target === photoViewerModal) closeViewer(); });
 
-    // Keyboard navigation for the gallery
     document.addEventListener("keydown", (e) => {
       if (photoViewerModal.classList.contains("hidden")) return;
       if (e.key === "ArrowLeft") btnViewerPrev.click();
@@ -1743,7 +1893,6 @@
         const normalized = saved.map(normalizeRecord);
         records = sortAndNumberRecords(normalized);
 
-        // Persist migration to the new multi-photo schema
         const needsMigration = saved.some((r) => r.foto !== undefined || !Array.isArray(r.fotos));
         if (needsMigration) await saveRecordsToStorage(records);
       } else {
